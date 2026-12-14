@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARCH’ — setup and editing guide</title><style>
+:root{color-scheme:light;--ink:#191a1d;--blue:#2456b8;--rule:#d8d8d3;--paper:#f6f5f0}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}a{color:var(--blue);text-underline-offset:.2em}a:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px}header{border-bottom:1px solid var(--rule);padding:30px max(24px,calc((100vw - 1060px)/2)) 24px}header p{margin:0;font:12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.1em;color:var(--blue)}h1{font-size:clamp(34px,5vw,62px);letter-spacing:-.05em;line-height:1.04;margin:16px 0 24px}nav{display:flex;flex-wrap:wrap;gap:12px 24px;font-size:14px}main{max-width:1060px;margin:auto;padding:16px 24px 80px}section{padding:30px 0;border-bottom:1px solid var(--rule);scroll-margin-top:12px}h2{font-size:30px;letter-spacing:-.035em;line-height:1.2;margin:16px 0 24px}h3{font-size:23px;letter-spacing:-.02em;line-height:1.3;margin:34px 0 14px}h4{font-size:18px;margin:26px 0 12px}p{margin:12px 0 18px;max-width:84ch}li{margin:8px 0}strong{font-weight:650}code{font: .9em/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}pre{padding:18px 22px;background:#202632;color:#f6f5f0;overflow:auto;border-left:3px solid #6f9ded}pre code{font-size:14px}.table-scroll{overflow:auto;margin:22px 0 28px}table{border-collapse:collapse;width:100%;font-size:14px;min-width:460px}th{text-align:left;color:var(--blue);font-size:12px;letter-spacing:.025em}th,td{border-bottom:1px solid var(--rule);vertical-align:top;padding:13px 15px 13px 0}td:first-child{width:29%}footer{font:12px ui-monospace,monospace;color:#61636a;border-top:1px solid var(--rule);padding:24px;text-align:center}.intro{background:#e8edf5;padding:20px 24px;margin-top:24px;border-left:3px solid var(--blue)}.intro p{margin:0} @media(max-width:600px){main{padding:0 20px 50px}header{padding:24px 20px}h2{font-size:26px}h3{font-size:20px}ol,ul{padding-left:24px}}@media print{body{background:white;font-size:11pt}nav{display:none}main,header{max-width:none;padding:0}section{break-before:page;border:0}section:first-child{break-before:auto}a{color:inherit}pre{background:#eee;color:black}h2,h3,h4{break-after:avoid}}
+</style></head><body>
+<header><p>ARCH’ / Website handover / 13 December 2026</p><h1>Your website.<br>Your content.</h1><nav aria-label="Guide sections"><a href="#start">Start here</a><a href="#deployment">Set up hosting &amp; CMS</a><a href="#content">Edit and add projects</a><a href="#verification">Verification</a><a href="website/dist/index.html">Open website preview ↗</a></nav></header>
+<main><div class="intro"><p><strong>Prepared for setup.</strong> The local website is included. Connect the repository and accounts using the guide below before expecting CMS saves to publish online.</p></div>
+<section id="start"><h2>ARCH’ — start here</h2>
+<p>Your second version is prepared for independent hosting and content editing. The original source backup remains separate. This package has not been connected to a GitHub account, Pages CMS account or domain, and it has not changed the existing ChatGPT website.</p>
+<h3>1. Open the website</h3>
+<ol>
+<li>Extract the entire ZIP into a new folder.</li>
+<li>Open <code>website</code>, then <code>dist</code>, then double-click <code>index.html</code>.</li>
+<li>Check the homepage, apostrophe navigation and four sections as before.</li>
+</ol>
+<p>No installation is needed to view this supplied build. It still uses local files. Future external video links require an internet connection when followed.</p>
+<h3>2. Understand the change</h3>
+<p>The project titles, descriptions, credits and media are now stored in editable project files. Pages CMS will provide a browser form for these files once you connect the repository.</p>
+<p>After setup, an editor saves a project in Pages CMS. That save becomes a GitHub commit; the included workflow rebuilds the four portfolio pages and publishes them. The finished pages remain ordinary HTML. <a href="https://pagescms.org/docs/how-it-works/">How Pages CMS works</a>.</p>
+<div class="table-scroll"><table><thead><tr><th>You want to…</th><th>Where to do it</th></tr></thead><tbody>
+<tr><td>Add or edit a project</td><td>Pages CMS</td></tr>
+<tr><td>Upload an image, plan or video</td><td>Pages CMS media fields</td></tr>
+<tr><td>Change the project order</td><td>The project&#x27;s numeric <strong>Display order</strong> field</td></tr>
+<tr><td>Hide a project from the portfolio</td><td>Turn <strong>Published</strong> off and save</td></tr>
+<tr><td>Change homepage animations or page design</td><td>Edit the source code</td></tr>
+<tr><td>Change the website address</td><td>GitHub Pages settings and the domain&#x27;s DNS</td></tr>
+</tbody></table></div>
+<h3>3. Complete the one-time setup</h3>
+<p>Follow <a href="#deployment">docs/DEPLOYMENT.md</a> in this order:</p>
+<ol>
+<li>Create a GitHub account and install GitHub Desktop.</li>
+<li>Create a new repository and copy this package&#x27;s <strong>contents</strong> into it.</li>
+<li>Publish the repository, using the <code>main</code> branch.</li>
+<li>Choose <strong>GitHub Actions</strong> as the GitHub Pages publishing source.</li>
+<li>Run the included deployment workflow and open the resulting website.</li>
+<li>Connect the repository at <a href="https://app.pagescms.org/">app.pagescms.org</a>.</li>
+<li>Make one small test edit and confirm it reaches the live website.</li>
+<li>Invite your partners to Pages CMS.</li>
+<li>Connect a custom domain later, once it has been purchased.</li>
+</ol>
+<p><strong>Check the repository root:</strong> <code>.pages.yml</code>, <code>.github</code>, <code>package.json</code>, <code>content</code> and <code>website</code> must be at the first level. Do not upload only the ZIP or put everything inside an extra <code>ARCH_CMS_Ready</code> folder.</p>
+<p>GitHub Pages is available for public repositories on GitHub Free. The public website and repository will be accessible to others; ChatGPT&#x27;s existing access restrictions do not transfer. <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">GitHub Pages documentation</a>.</p>
+<h3>4. Add your first real project</h3>
+<p>Once connected, open Studio, Workshop, Drawing Board or Lab in Pages CMS. Open a starter project or create a new entry. Add a title, description, cover image and supporting media, then set <strong>Published</strong> on when ready. Save and wait for a successful deployment.</p>
+<p><a href="#content">docs/CONTENT_GUIDE.md</a> explains every field, image preparation, ordering, drafts and recovery.</p>
+<p>The starter entries contain no invented projects or photographs. Replace or unpublish them as your real work is added.</p>
+<h3>5. Optional: rebuild on your computer</h3>
+<p>You do not need Node.js for routine editing through the connected CMS. It is needed only if you want to generate or test updates locally.</p>
+<ol>
+<li>Install <a href="https://nodejs.org/en/download">Node.js</a>, choosing version 24 LTS; this project supports Node 22 or later.</li>
+<li>Open the package folder in Windows File Explorer.</li>
+<li>Click the address bar, type <code>cmd</code>, and press Enter.</li>
+<li>Enter:</li>
+</ol>
+<pre><code>node scripts/build.mjs</code></pre>
+<ol>
+<li>Reopen or refresh <code>website/dist/index.html</code>.</li>
+</ol>
+<p>For a local web address, run <code>npm run preview</code> and visit <code>http://127.0.0.1:8000</code>. Keep the command window open during the preview. Ctrl+C stops it. Run <code>npm test</code> when checking code or template changes.</p>
+<p>Never edit <code>website/dist</code> as your source: rebuilding replaces it. The generated folder is deliberately excluded from Git because GitHub builds a fresh copy from the editable content.</p>
+<h3>Before inviting everyone</h3>
+<ul>
+<li>Confirm the first live site matches the local version.</li>
+<li>Confirm a Pages CMS edit publishes successfully.</li>
+<li>Let one partner test their individual editing access.</li>
+<li>Agree who owns the repository and domain and who maintains the design.</li>
+<li>Keep the original ZIP as a separate backup.</li>
+</ul>
+<p>Turning <strong>Published</strong> off hides a project from the portfolio, not from a public repository. Saved drafts, uploaded media and older committed versions remain public. Keep confidential work outside this repository.</p>
+<h3>What has been checked</h3>
+<p>Eight original files, including the homepage and all original drawing scripts and styles, are unchanged. The existing section structures and placeholder content were compared, and 13 content integration tests pass. Local HTTP serving and configuration checks also pass. A fresh visual browser test and the signed-in Pages CMS/GitHub deployment test remain to be done. See the <a href="#verification">verification report</a> and <a href="#changes">change notes</a>.</p></section><section id="deployment"><h2>ARCH’ — deployment and account setup</h2>
+<p>This guide takes the prepared package from your computer to GitHub Pages and connects Pages CMS. No accounts or domain settings have been changed by preparing the package.</p>
+<h3>A. What you need</h3>
+<div class="table-scroll"><table><thead><tr><th>Item</th><th>Purpose</th></tr></thead><tbody>
+<tr><td>A GitHub account</td><td>Owns the project repository and hosting settings</td></tr>
+<tr><td>GitHub Desktop</td><td>Uploads and updates the complete folder without command-line Git</td></tr>
+<tr><td>A Pages CMS account</td><td>Provides forms for editing projects and media</td></tr>
+<tr><td>A custom domain, later</td><td>Gives the site a chosen address</td></tr>
+</tbody></table></div>
+<p>A domain purchase can wait: start with the supplied GitHub Pages address. A GoDaddy website-builder subscription is not needed to host this package on GitHub Pages.</p>
+<p>For the free route, use a public repository. Public GitHub repositories expose saved drafts, uploaded media and commit history as well as code. The site&#x27;s <strong>Published</strong> switch is a display control, not a privacy control. GitHub documents which plans support Pages in <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">its Pages guide</a>.</p>
+<h3>B. Create the repository with GitHub Desktop</h3>
+<h4>Install and create an empty repository</h4>
+<ol>
+<li>Create or sign into your account at <a href="https://github.com/">github.com</a>.</li>
+<li>Install <a href="https://desktop.github.com/">GitHub Desktop</a> and sign in to the same account.</li>
+<li>Select <strong>File → New repository</strong>.</li>
+<li>Set the name to <code>arch-website</code>.</li>
+<li>Choose a <strong>Local path</strong>, such as <code>Documents/GitHub</code>. Desktop will create a child folder named <code>arch-website</code> there.</li>
+<li>Leave the README, Git ignore template and licence choices unselected; the package already supplies its working files.</li>
+<li>Create the repository and use <strong>Repository → Show in Explorer</strong> to open its folder.</li>
+</ol>
+<p>These are GitHub Desktop&#x27;s repository-creation options; see the <a href="https://docs.github.com/en/desktop/overview/creating-your-first-repository-using-github-desktop">official first-repository tutorial</a>.</p>
+<h4>Copy the package into it</h4>
+<ol>
+<li>In a separate Explorer window, extract the ZIP and open the inner folder containing <code>package.json</code> and <code>START_HERE.html</code>.</li>
+<li>In Explorer, enable <strong>View → Show → Hidden items</strong> so you can verify files beginning with a dot are included. Also enable file-name extensions if they are hidden.</li>
+<li>Copy <strong>all contents of that folder</strong> into the new <code>arch-website</code> folder. Include <code>.pages.yml</code>, <code>.github</code> and <code>.gitignore</code>.</li>
+<li>Do not copy the enclosing <code>ARCH_CMS_Ready</code> folder itself. The target should contain <code>arch-website/package.json</code>, not <code>arch-website/ARCH_CMS_Ready/package.json</code>.</li>
+<li>Keep the original export ZIP, sketches and reference recordings outside this new repository. They are not required for publishing.</li>
+</ol>
+<p>Do not upload only <code>website/dist</code>. That would publish the current view without the files needed for future CMS updates.</p>
+<h4>Commit and publish</h4>
+<ol>
+<li>Return to GitHub Desktop and review the <strong>Changes</strong> list. The copied source files should appear; <code>website/dist</code> should be absent because <code>.gitignore</code> excludes generated files.</li>
+<li>Enter <code>Add ARCH website and CMS setup</code> in the summary field and commit the files.</li>
+<li>Use a branch called <code>main</code>, which the included workflow expects. If your branch has another name, rename it to <code>main</code> before continuing; GitHub&#x27;s <a href="https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-branches-in-your-repository/renaming-a-branch">branch-renaming guide</a> explains the repository controls.</li>
+<li>Click <strong>Publish repository</strong>. Keep the name <code>arch-website</code> and select the intended owner. For free GitHub Pages hosting, deselect <strong>Keep this code private</strong> only when the group is ready for these files to be public.</li>
+<li>Publish, then open <strong>Repository → View on GitHub</strong>.</li>
+<li>On GitHub, check that <code>.pages.yml</code>, <code>.github</code>, <code>content</code>, <code>website</code> and <code>package.json</code> appear at the root. Open <code>.github/workflows/deploy.yml</code> to confirm it was included.</li>
+</ol>
+<p>GitHub documents the publication controls in <a href="https://docs.github.com/en/desktop/adding-and-cloning-repositories/adding-an-existing-project-to-github-using-github-desktop?platform=windows">publishing an existing project</a>.</p>
+<h3>C. Enable GitHub Pages</h3>
+<ol>
+<li>On the GitHub repository, open <strong>Settings → Pages</strong>.</li>
+<li>Under <strong>Build and deployment</strong>, set <strong>Source</strong> to <strong>GitHub Actions</strong>.</li>
+<li>Keep the included <code>.github/workflows/deploy.yml</code>; do not add another starter workflow.</li>
+<li>Open <strong>Actions</strong> and select the included deployment workflow. Use <strong>Run workflow</strong>, choose <code>main</code>, then run it. An initial run before Pages was enabled may have failed; running it after configuration resolves that setup issue.</li>
+<li>Open the run and wait for its build and deployment jobs to succeed.</li>
+<li>Return to <strong>Settings → Pages</strong> and use the website address displayed there. For a project repository it normally has the form <code>https://ACCOUNT.github.io/arch-website/</code>.</li>
+</ol>
+<p>The workflow builds from the source and publishes only <code>website/dist</code>. It does not publish the repository&#x27;s documentation or project JSON as part of the site, although those files remain visible in the public repository. Later pushes to <code>main</code>, including Pages CMS saves, trigger a new build.</p>
+<p>Reference: <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">GitHub Actions as a Pages publishing source</a>.</p>
+<h4>Check the first deployment</h4>
+<p>Visit the live homepage, open the apostrophe menu, visit each section and return home. Check a narrow browser window as well as desktop. No real project photographs are included yet; the eight existing placeholder entries should remain visible.</p>
+<h3>D. Connect Pages CMS</h3>
+<ol>
+<li>Visit <a href="https://app.pagescms.org/">app.pagescms.org</a> and sign in with the GitHub account that manages the repository.</li>
+<li>Follow the prompts to install the Pages CMS GitHub App on the account or organization that owns <code>arch-website</code>.</li>
+<li>Where GitHub offers a repository selection, grant access to this repository.</li>
+<li>Return to Pages CMS, search for <code>arch-website</code> and open it.</li>
+<li>Select the <code>main</code> branch. The root <code>.pages.yml</code> already describes the four collections and media library; no configuration needs to be pasted manually.</li>
+<li>Open <strong>Studio</strong> and check that the starter entries and their values appear in the form.</li>
+</ol>
+<p>These connection steps follow the <a href="https://pagescms.org/docs/quick-start/">Pages CMS quick start</a>.</p>
+<h4>Test one complete save</h4>
+<p>Open a starter project, change a harmless caption, save, then check the new run in GitHub <strong>Actions</strong>. After a successful deployment, refresh the corresponding live section. Restore the caption and save again if you want to retain the starter copy.</p>
+<p>This first signed-in test is necessary: the package&#x27;s local checks cannot verify your GitHub permissions, Pages settings, GitHub App installation or account-specific editor behaviour. A saved file is not proof of a successful deployment; confirm the workflow result and live page.</p>
+<h3>E. Give partners access</h3>
+<p>The repository manager can open the project in Pages CMS, choose <strong>Collaborators → Invite collaborator</strong>, and invite each partner by email. Partners sign in using the invited address; a GitHub account is not required for this content-editing role. Start with one partner and check an edit together. Basic collaboration is included in the hosted Free plan; custom granular roles are a separate paid feature. See <a href="https://pagescms.org/docs/guides/collaborators/">collaborator guidance</a> and <a href="https://pagescms.org/pricing/">current pricing</a>.</p>
+<p>Give partners <a href="#content">CONTENT_GUIDE.md</a>. Keep repository administration with the people maintaining the site. On this configuration, CMS editors manage the four project collections and uploaded media; the homepage animation source is not exposed as an editable content form.</p>
+<h3>F. Connect a GoDaddy domain later</h3>
+<p>First confirm that a domain has actually been registered. A GoDaddy placeholder website alone does not provide a custom domain to connect.</p>
+<ol>
+<li>In GitHub <strong>Settings → Pages → Custom domain</strong>, enter the chosen hostname and save it before changing DNS. This setup uses Actions; a repository <code>CNAME</code> file is not needed.</li>
+<li>In GoDaddy <strong>Domain Portfolio</strong>, select the purchased domain and open <strong>DNS</strong>.</li>
+<li>For a <code>www</code> address, create or update its <strong>CNAME</strong>: name <code>www</code>, value <code>ACCOUNT.github.io</code>. Replace <code>ACCOUNT</code> with the actual GitHub user or organization. Do not include <code>https://</code>, the repository name or <code>/arch-website/</code>.</li>
+<li>If you also want the bare domain to work, configure its root records using the current <a href="https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site">GitHub DNS table</a>. Preserve unrelated email and verification records.</li>
+<li>Wait for the DNS check and certificate, then enable <strong>Enforce HTTPS</strong> in GitHub when available. Test both the chosen address and its intended alternate.</li>
+</ol>
+<p>GoDaddy&#x27;s <a href="https://www.godaddy.com/en/help/add-a-cname-record-19236">CNAME instructions</a> explain the record editor. GitHub&#x27;s <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https">HTTPS guide</a> covers the certificate setting. Domain registration remains separate from website hosting.</p>
+<h3>G. Local updates and backups</h3>
+<p>CMS saves happen online. Before editing the local repository, open GitHub Desktop, choose <strong>Fetch origin</strong>, and <strong>Pull origin</strong> if offered so you have your partners&#x27; latest changes. Edit source, run the build, review the result, commit and <strong>Push origin</strong>. Do not overwrite fresh CMS files with an old ZIP.</p>
+<p>The built preview included in this package is a snapshot. To refresh it from the latest source, install Node.js 24 LTS, open Command Prompt in the repository root and run:</p>
+<pre><code>npm run build
+npm test
+npm run preview</code></pre>
+<p>Visit <code>http://127.0.0.1:8000</code>; Ctrl+C stops the preview. There is no dependency-installation step. Saving an HTML file inside <code>website/dist</code> is temporary: the next build replaces it.</p>
+<p>Keep the original export and occasional copies of the latest repository outside the working folder. GitHub history also records committed changes.</p>
+<h3>H. Recover a mistake</h3>
+<p>For a content mistake, correct it in Pages CMS and save again. To remove an item from the public page, turn <strong>Published</strong> off; that does not erase it from repository history.</p>
+<p>For a wider bad update, a maintainer can fetch/pull in GitHub Desktop, open <strong>History</strong>, right-click the specific unwanted commit and choose <strong>Revert Changes in Commit</strong>, then push the resulting commit. This preserves the history while undoing that change. For several commits, review them newest first so you do not undo unrelated partners&#x27; work. Reference: <a href="https://docs.github.com/en/desktop/managing-commits/reverting-a-commit-in-github-desktop">reverting in GitHub Desktop</a>.</p>
+<p>A build failure prevents that update from reaching the site. The previous successful deployment normally remains available. Read the failed step in <strong>Actions</strong>, correct the named content or file issue, and save again.</p>
+<h3>Troubleshooting</h3>
+<div class="table-scroll"><table><thead><tr><th>Symptom</th><th>Check</th></tr></thead><tbody>
+<tr><td>Pages CMS shows no collections</td><td>Is <code>.pages.yml</code> at the repository root on the selected branch?</td></tr>
+<tr><td>Repository is missing in Pages CMS</td><td>Did you install the GitHub App on the correct owner and grant this repository access?</td></tr>
+<tr><td>No workflow appears</td><td>Did <code>.github/workflows/deploy.yml</code> reach GitHub, without an extra enclosing folder?</td></tr>
+<tr><td>Save succeeds but site stays unchanged</td><td>Check the branch is <code>main</code>, <strong>Actions</strong> succeeded and browser cache is refreshed.</td></tr>
+<tr><td>First deployment fails</td><td>Check <strong>Settings → Pages → Source → GitHub Actions</strong>, then rerun the workflow.</td></tr>
+<tr><td>A new project is missing</td><td>Check <strong>Published</strong>, save, then wait for a successful build.</td></tr>
+<tr><td>Missing media error</td><td>Restore the referenced file or update every relevant field to an existing file. Filename case matters on hosting.</td></tr>
+<tr><td>Local preview is old</td><td>Pull the latest source and run the builder again.</td></tr>
+<tr><td><code>node</code> or <code>npm</code> is not recognised</td><td>Install Node.js, reopen Command Prompt and run from the project root.</td></tr>
+<tr><td>No <code>website/dist</code> after cloning</td><td>Expected: it is generated and Git-ignored. Run <code>npm run build</code>.</td></tr>
+</tbody></table></div>
+<p>Reference links were checked on 13 December 2026. Interface labels and service plans may change; the linked official guides are the current source for account setup.</p></section><section id="content"><h2>ARCH’ — adding and editing work</h2>
+<p>This guide is for partners after the repository and Pages CMS have been connected. Routine editing takes place in the browser; it does not require ChatGPT, Node.js or a code editor.</p>
+<h3>Open the editor</h3>
+<p>Open the project link in your invitation or visit <a href="https://app.pagescms.org/">app.pagescms.org</a>. Sign in with the account or email address that has access. Choose the ARCH’ repository and its <code>main</code> branch.</p>
+<div class="table-scroll"><table><thead><tr><th>Collection</th><th>Intended work</th></tr></thead><tbody>
+<tr><td>Studio</td><td>Completed projects and resolved architectural work</td></tr>
+<tr><td>Workshop</td><td>Models, sculpture, fabrication and physical experiments</td></tr>
+<tr><td>Drawing Board</td><td>Sketches, iterations, development and work in progress</td></tr>
+<tr><td>Lab</td><td>Concepts, theory, digital art, animation and speculative work</td></tr>
+</tbody></table></div>
+<p>The eight starter entries preserve the current website&#x27;s placeholders. You may replace them with real work or turn their <strong>Published</strong> switches off. New entries start unpublished.</p>
+<h3>Add a project</h3>
+<ol>
+<li>Open the relevant collection and choose <strong>Add project</strong>. Choose a unique, clear filename if prompted, such as <code>courtyard-model.json</code>. Avoid reusing an existing filename.</li>
+<li>Enter the project title and a <strong>Display order</strong> number.</li>
+<li>Add a short label, description, credits and date as appropriate.</li>
+<li>Complete the <strong>Cover / primary media</strong> media fields for the main frame.</li>
+<li>Add supporting frames to <strong>Supporting gallery</strong>, arranging them in the order you want them shown.</li>
+<li>Leave <strong>Published</strong> off while assembling the entry. Save to retain your changes.</li>
+<li>When ready for the live portfolio, turn <strong>Published</strong> on and save again.</li>
+<li>Wait for the successful GitHub deployment and check the live section.</li>
+</ol>
+<p>Saving commits changes to the chosen branch. With this package&#x27;s deployment configured, saves to <code>main</code> rebuild and publish the site; the CMS itself does not host it. See <a href="https://pagescms.org/docs/how-it-works/">Pages CMS&#x27;s workflow explanation</a>.</p>
+<p><strong>A saved unpublished entry is not confidential.</strong> Its text and uploaded media remain visible in a public repository, including past committed versions. The generated website includes only media used by published projects; that does not make other repository files private. Keep private work outside this setup.</p>
+<h3>Project fields</h3>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>What to enter</th></tr></thead><tbody>
+<tr><td><strong>Project title</strong></td><td>The title shown above the project.</td></tr>
+<tr><td><strong>Display order</strong></td><td>A whole number. Lower numbers appear earlier within the section. Use gaps such as 10, 20, 30 to leave room for future entries.</td></tr>
+<tr><td><strong>Published</strong></td><td>On includes the project in the rendered portfolio. Off omits it.</td></tr>
+<tr><td><strong>Project label</strong></td><td>A short note beside the project number, such as a project type or status. Remove the starter word “Placeholder” for finished entries.</td></tr>
+<tr><td><strong>Project description</strong></td><td>Plain text describing the idea, context and process. Paragraph breaks are supported. This is not an HTML or Markdown editor.</td></tr>
+<tr><td><strong>Authors and credits</strong></td><td>Authors, collaborators, photographers or other credits you wish to show.</td></tr>
+<tr><td><strong>Project date</strong></td><td>Project date in <code>YYYY-MM-DD</code> form. It is descriptive metadata; it does not schedule publishing.</td></tr>
+<tr><td><strong>Cover / primary media</strong></td><td>The large first media frame.</td></tr>
+<tr><td><strong>Supporting gallery</strong></td><td>Supporting media frames, in the list order you set.</td></tr>
+</tbody></table></div>
+<p>The section is determined by the collection you are editing. Sorting the CMS&#x27;s table changes the editor view; it does not replace the project&#x27;s <strong>Display order</strong> value. Use distinct order numbers for deliberate placement.</p>
+<h3>Cover and gallery media</h3>
+<p>Each frame uses the same fields. Select its <strong>Media type</strong>, then complete the relevant source field.</p>
+<div class="table-scroll"><table><thead><tr><th>Type</th><th>How to use it</th></tr></thead><tbody>
+<tr><td><strong>placeholder</strong></td><td>Retain a blank frame while preparing work. Enter a caption and placeholder label.</td></tr>
+<tr><td><strong>image</strong></td><td>Upload or choose a photograph, render, plan or drawing in <strong>Image upload</strong>. Add <strong>Image description (alt text)</strong> text and a caption.</td></tr>
+<tr><td><strong>video</strong></td><td>Choose an uploaded <code>.mp4</code> or <code>.webm</code> file in <strong>Video upload</strong>. An optional <strong>Poster / link preview image</strong> image gives it a cover before playback. The browser displays playback controls.</td></tr>
+<tr><td><strong>link</strong></td><td>Enter a full <code>https://</code> address in <strong>External link</strong>, for example a hosted film&#x27;s watch page. This is an external link, not an embedded video player. Add a caption and, if useful, a poster.</td></tr>
+</tbody></table></div>
+<p>Do not paste YouTube or Vimeo watch-page addresses into the local <strong>Video upload</strong> field. Use the <strong>link</strong> type. External destinations need an internet connection; uploaded local media is part of the static build.</p>
+<h4>Shared media fields</h4>
+<div class="table-scroll"><table><thead><tr><th>Field</th><th>Guidance</th></tr></thead><tbody>
+<tr><td><strong>Image upload</strong></td><td>Local image selected through the media picker.</td></tr>
+<tr><td><strong>Video upload</strong></td><td>Local MP4/WebM file selected through the file picker.</td></tr>
+<tr><td><strong>External link</strong></td><td>External HTTPS address for the link type.</td></tr>
+<tr><td><strong>Poster / link preview image</strong></td><td>Optional local preview image for a video or link.</td></tr>
+<tr><td><strong>Image description (alt text)</strong></td><td>Required for an image and for poster/link preview images: describe the visual content for someone who cannot see it, e.g. “Card model showing the central courtyard and stepped roof.”</td></tr>
+<tr><td><strong>Caption</strong></td><td>Required visible text under the frame. Include drawing titles or media credits here when helpful.</td></tr>
+<tr><td><strong>Placeholder text</strong></td><td>The label displayed when Type is placeholder.</td></tr>
+<tr><td><strong>Image fit</strong></td><td><strong>contain</strong> keeps the entire image visible; <strong>cover</strong> fills the frame and can crop the edges. Use contain for plans, sections and drawings where every edge matters.</td></tr>
+</tbody></table></div>
+<p>The first media frame remains large; gallery items use the supporting layout. More gallery items continue down the section. Real images keep the existing frame and drafting treatment.</p>
+<h3>Prepare images and videos</h3>
+<p>Use a descriptive filename such as <code>courtyard-model-overview.jpg</code> rather than <code>image-final-final2.jpg</code>. Use different names when two files are different media. Keep letter case consistent.</p>
+<p>For photographs and renders, an image around 1,600–2,400 pixels wide is a practical starting point. Use a larger drawing only where its detail needs it. These are editorial recommendations, not upload limits. Compress the file and check that text in plans remains legible. Prefer browser-ready JPG, PNG, WebP or AVIF rather than original camera files. Export GIFs only where their file size is reasonable.</p>
+<p>Keep videos short and compressed. For long or high-resolution films, use an external watch link to avoid filling the repository with large media. MP4/WebM are containers; playback still depends on the codec and the viewer&#x27;s browser, so test your actual export on desktop and a phone.</p>
+<p>GitHub blocks regular repository files over 100 MiB, and Pages has hosting limits. See <a href="https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github">GitHub&#x27;s file-size guidance</a> and <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits">Pages limits</a>. This package limits image-field uploads to 10 MB and video-field uploads to 20 MB. Use the external-link option for larger films. Plans and sections should be exported as supported images: PDF and SVG uploads are not exposed in this CMS configuration.</p>
+<h3>Reorder, hide or remove work</h3>
+<p>To move a project earlier, lower <strong>Display order</strong>, save and check the next deployment. To reorder supporting images, move the items in the <strong>Supporting gallery</strong> list and save.</p>
+<p>To hide a project from the portfolio, turn <strong>Published</strong> off and save. To remove its current entry completely, use the collection&#x27;s delete control. Neither operation erases previous public commits.</p>
+<p>To move work into a different section, create the destination entry and confirm it works before removing or unpublishing the original. Media can be reused by selecting the existing file.</p>
+<h3>Replace or delete a media file</h3>
+<p>For a replacement, upload the new file with a new name, select it in every relevant project field, save those projects and confirm a successful deployment. Then remove the unused old file if desired.</p>
+<p>Before deleting an image or video, remove every reference to it from project cover, gallery and poster fields. The build checks local file references in published projects. If a save removes a file while a published project still points to it, the build fails and the last successful website remains in place until the reference is fixed. Unpublished entries can be incomplete, but repair their references before publishing them again.</p>
+<p>Deleting a file from the media library does not automatically repair the project&#x27;s text fields, and deleting a project does not automatically remove every uploaded image. Check shared usage first.</p>
+<h3>Check that your update reached the site</h3>
+<p>After saving, a repository maintainer can inspect the latest <strong>Actions</strong> run on GitHub. Once deployment succeeds, reload the public section; use Ctrl+F5 if the browser shows an older copy.</p>
+<p>Check the title, spelling, order, captions, author credits, image crops and video playback. For a plan or section, check that the full drawing is readable. View a narrow screen as well as desktop.</p>
+<p>If the entry is missing, check that you saved on <code>main</code>, <strong>Published</strong> is on and the build succeeded. If another member changed the same entry while you were editing, review the conflict presented by the CMS before saving.</p>
+<h3>What partners can change</h3>
+<p>The forms expose portfolio content and uploaded media. They do not expose the homepage SVG, apostrophe interaction, blueprint scripts or page templates. Layout or animation changes need a maintainer to edit the source and test the result.</p>
+<p>Partners invited as CMS collaborators do not need direct GitHub repository write access. The manager controls invitations; custom per-collection roles require an appropriate hosted plan. See <a href="https://pagescms.org/docs/guides/collaborators/">Pages CMS collaborator guidance</a>.</p>
+<h3>If something goes wrong</h3>
+<p>Correct a typo or incorrect media selection and save again. If a larger change needs to be undone, ask the maintainer to follow the recovery section in <a href="#deployment">DEPLOYMENT.md</a>. Avoid replacing the repository with an old ZIP, which could discard other members&#x27; newer work.</p>
+<p>For a local preview after pulling the latest CMS changes, run <code>node scripts/build.mjs</code>, then open <code>website/dist/index.html</code>. Editing JSON alone does not update an already-generated local preview. The hosted version rebuilds automatically after saves once deployment is connected.</p></section><section id="verification"><h2>ARCH’ — verification and remaining checks</h2>
+<p>Prepared on 13 December 2026 from the supplied ARCH source ZIP. This report separates file/build verification from account and browser testing.</p>
+<h3>Completed checks</h3>
+<div class="table-scroll"><table><thead><tr><th>Check</th><th>Result</th></tr></thead><tbody>
+<tr><td>Original source archive</td><td>ZIP integrity passed; original was read and retained unchanged</td></tr>
+<tr><td>Homepage and original design files</td><td>Eight original files are byte-for-byte unchanged in both the static source and the generated website</td></tr>
+<tr><td>Four section page layouts</td><td>Original mastheads, introductions, back links, continuation navigation and footers retain the same DOM structure</td></tr>
+<tr><td>Original portfolio content</td><td>Eight projects and 24 placeholder frames retain their titles, reference numbers, descriptions, labels and captions</td></tr>
+<tr><td>Generated page references</td><td>All 70 local HTML references resolve; the starter build contains no external asset references</td></tr>
+<tr><td>Content integration</td><td>13 automated Node integration tests pass</td></tr>
+<tr><td>Local HTTP preview</td><td>Homepage, four sections and additional media stylesheet returned the expected bytes; a partial-content request passed</td></tr>
+<tr><td>CMS configuration</td><td>YAML parses; four JSON collections and their component fields match all eight supplied records; documented Pages CMS options checked</td></tr>
+<tr><td>Deployment workflow</td><td>YAML parses; build/test steps precede deployment; only website/dist is uploaded; publication is limited to main, excluding pull requests</td></tr>
+<tr><td>JavaScript</td><td>New scripts and original browser scripts pass syntax checks</td></tr>
+</tbody></table></div>
+<p>The immutable-file comparison covers <code>index.html</code>, <code>drawing.js</code>, <code>sheet-guides.js</code>, <code>site.css</code>, <code>folio-drawing.js</code>, <code>folio-drawing.css</code>, <code>assets/brand.svg</code> and <code>assets/favicon.svg</code>. Their hashes are recorded in <a href="docs/original-assets.sha256.json">original-assets.sha256.json</a>.</p>
+<h4>Content scenarios exercised</h4>
+<p>The automated checks use temporary sample records, not changes to your projects. They cover adding, removing and ordering projects; an empty collection including a missing Git directory; excluding drafts and their otherwise unused media; HTML escaping; image paths with spaces and a leading slash; expandable galleries; credits and dates; local video and external-link markup; missing images and alternative text; unsafe paths and link schemes; invalid dates, orders and publishing values; relative resource URLs; repeatable builds; and removal of unused output media.</p>
+<p>Video tests verify generated markup and file handling. They do not prove playback of a real encoded film. External video links need an internet connection when clicked.</p>
+<p>Run the checks again from the project root with:</p>
+<pre><code>npm test
+npm run build</code></pre>
+<h3>Not completed here</h3>
+<div class="table-scroll"><table><thead><tr><th>Check</th><th>Why it remains</th></tr></thead><tbody>
+<tr><td>Fresh visual/browser regression, including narrow/mobile screens</td><td>The code runtime has no working browser binary; a separate browser could not access its local preview. No new screenshot or interaction-test pass is claimed.</td></tr>
+<tr><td>Signed-in Pages CMS editing, saving and uploading</td><td>Requires your GitHub repository and authorized CMS account connection</td></tr>
+<tr><td>Actual GitHub Actions run and public URL</td><td>Requires publishing the prepared repository and enabling Pages</td></tr>
+<tr><td>Custom domain, DNS and HTTPS</td><td>Requires an owned domain and account configuration</td></tr>
+<tr><td>Partner editing access</td><td>Requires invitations from the repository/CMS manager</td></tr>
+</tbody></table></div>
+<p>The user&#x27;s prior offline test applies to the original export. This package preserves its homepage and animation files exactly, and the original section structures passed a static comparison. A browser check of the new built copy is still appropriate before presentation or public launch.</p>
+<h3>Short acceptance check</h3>
+<ol>
+<li>Open <code>website/dist/index.html</code> from the extracted ZIP. Check opening linework, pointer reveal, apostrophe menu, Escape/back and all four sections.</li>
+<li>Check a narrow window or phone after hosting. The existing responsive rules were preserved; no new mobile hardware test was performed here.</li>
+<li>After connecting the repository and Pages CMS, change one caption, save on <code>main</code>, and confirm both a successful Actions run and the changed live caption.</li>
+<li>Add one real image with a caption and alternative text. Confirm its fit and construction-frame alignment.</li>
+<li>Add a draft and confirm it is absent from the live section. Publish it, confirm it appears, then change its order and verify the move.</li>
+<li>If using video, try a short actual clip in the browsers your partners use. A filename extension alone does not guarantee codec support.</li>
+</ol>
+<p>See <a href="#deployment">deployment instructions</a> and <a href="#content">partner editing instructions</a> for the corresponding steps.</p></section><section id="changes"><h2>ARCH’ — what changed in this version</h2>
+<h3>Starting point</h3>
+<p>The supplied source ZIP contains the original editable static website, identified in its README as published version 12. The input archive SHA-256 is:</p>
+<pre><code>a3fa38f7863043c1d1f0d41ea791b74802c2799afbcd5b480cb9f66e060de46e</code></pre>
+<p>The original ZIP and live ChatGPT website were not modified.</p>
+<h3>Preserved</h3>
+<ul>
+<li>The homepage, custom logo geometry, blue construction drawing, pointer reveal and apostrophe transition.</li>
+<li>Original drawing scripts, original stylesheets, logo and favicon, copied without content changes.</li>
+<li>Four section identities, introductions, navigation, project layout and placeholder content.</li>
+<li>Static HTML output, relative asset URLs and the ability to open the built website directly from disk.</li>
+</ul>
+<h3>Added</h3>
+<ul>
+<li>Separate JSON project collections for Studio, Workshop, Drawing Board and Lab.</li>
+<li>Pages CMS forms for titles, labels, descriptions, credits, dates, order, visibility, cover media and galleries.</li>
+<li>A dependency-free Node build that renders the collections into the existing section layouts.</li>
+<li>Media frames for uploaded raster images, short MP4/WebM files and external HTTPS links. Images use contain by default to avoid cropping plans; cover is an optional crop-to-fill mode.</li>
+<li>A small additional stylesheet for these new content types. It does not replace the original CSS.</li>
+<li>A GitHub Actions workflow to test, build and publish website/dist after main-branch updates.</li>
+<li>Local preview server, integration tests and setup/content guides.</li>
+</ul>
+<h3>Folder responsibilities</h3>
+<p>Edit <code>content/</code> through Pages CMS for projects. Edit <code>website/templates/</code> and <code>website/static/</code> only for intentional design or functionality changes. The generated <code>website/dist/</code> is included for this ZIP preview but excluded from Git so later builds cannot publish an accidentally stale committed copy.</p>
+<p>New projects default to unpublished. The eight imported placeholder projects remain published to preserve the starting layout. Lower numeric order values appear first; ties use filenames. Supporting images follow their stored list order.</p>
+<p>Only uploads referenced by published projects are copied into website/dist. Other files are retained in the source media library. This reduces unused public-site files; it does not make repository contents private.</p>
+<h3>Omitted from the new public-project package</h3>
+<p>The original design-reference images/recording, ChatGPT hosting metadata and the older nested downloadable portfolio ZIP are not needed by the running site and are omitted. They remain in the untouched original backup. This is why the CMS package is much smaller than the source backup.</p>
+<h3>Build and hosting boundaries</h3>
+<p>The supplied website preview requires no installation. Rebuilding locally requires Node.js; the build has no third-party package dependencies. GitHub Actions supplies Node during online publishing. The visitor&#x27;s browser receives ordinary HTML, CSS, JavaScript and media, and does not connect to Pages CMS or ChatGPT.</p>
+<p>Preparing the package does not create a repository, sign into Pages CMS, invite collaborators, publish a website or change DNS. Those setup steps are documented, and their live tests are listed in <a href="#verification">VERIFICATION.md</a>.</p></section></main><footer>ARCH’ — Independent hosting and content management</footer></body></html>

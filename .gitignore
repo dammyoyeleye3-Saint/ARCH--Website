@@ -1,0 +1,9 @@
+# Generated website. The downloadable ZIP includes a ready-built copy.
+/website/dist/
+/website/.dist-staging-*/
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+.env
+.env.*

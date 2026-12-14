@@ -1,0 +1,357 @@
+# ARCH' content editor. This config changes content, not the logo or animations.
+# Save on main -> GitHub Actions builds HTML -> GitHub Pages publishes the result.
+# Drafts are excluded from the generated site, but remain visible in a public repo.
+# Uploads are public too. A Published switch is not an access-control mechanism.
+
+media:
+  - name: project-media
+    label: Project media
+    input: website/static/assets/uploads
+    # Keep this relative: the same HTML works locally and under a GitHub project URL.
+    output: assets/uploads
+    extensions: [jpg, jpeg, png, webp, avif, gif, mp4, webm]
+    rename: safe
+    maxsize: 20MB
+
+content:
+  - name: studio
+    label: Studio
+    type: collection
+    path: content/studio
+    format: json
+    filename: "{primary}.json"
+    subfolders: false
+    create:
+      label: Add project
+    view:
+      primary: title
+      fields: [title, order, published, date]
+      sort: [order, title, date]
+      search: [title, description, credits]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+      - name: order
+        label: Display order
+        type: number
+        required: true
+        default: 10
+        description: "Whole numbers from 0. Lower numbers appear first; use 10, 20, 30 to leave room between projects. Sorting this editor's table does not change the website order."
+        options:
+          min: 0
+          max: 99999
+      - name: published
+        label: Published
+        type: boolean
+        default: false
+        description: "Enable to include the project in the website after the next successful build. Disabled projects and their media are still visible in a public GitHub repository."
+      - name: label
+        label: Project label
+        type: string
+        description: "Optional text alongside the project number. Remove Placeholder when real work is ready."
+      - name: description
+        label: Project description
+        type: text
+        required: true
+        description: "Plain text. Separate paragraphs with a blank line. HTML and Markdown are not interpreted."
+      - name: credits
+        label: Authors and credits
+        type: text
+        description: "Optional names, collaborators, photography and other credits."
+      - name: date
+        label: Project date
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+        description: "Optional completion or project date. This does not schedule publication."
+      - name: cover
+        label: Cover / primary media
+        component: media-item
+        description: "The first, large project frame. Fill only the fields needed for the chosen media type."
+      - name: gallery
+        label: Supporting gallery
+        component: media-item
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {caption}"
+        description: "Add, remove and reorder supporting frames. Their order here is their order on the website."
+
+  - name: workshop
+    label: Workshop
+    type: collection
+    path: content/workshop
+    format: json
+    filename: "{primary}.json"
+    subfolders: false
+    create:
+      label: Add project
+    view:
+      primary: title
+      fields: [title, order, published, date]
+      sort: [order, title, date]
+      search: [title, description, credits]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+      - name: order
+        label: Display order
+        type: number
+        required: true
+        default: 10
+        description: "Whole numbers from 0. Lower numbers appear first; use 10, 20, 30 to leave room between projects. Sorting this editor's table does not change the website order."
+        options:
+          min: 0
+          max: 99999
+      - name: published
+        label: Published
+        type: boolean
+        default: false
+        description: "Enable to include the project in the website after the next successful build. Disabled projects and their media are still visible in a public GitHub repository."
+      - name: label
+        label: Project label
+        type: string
+        description: "Optional text alongside the project number. Remove Placeholder when real work is ready."
+      - name: description
+        label: Project description
+        type: text
+        required: true
+        description: "Plain text. Separate paragraphs with a blank line. HTML and Markdown are not interpreted."
+      - name: credits
+        label: Authors and credits
+        type: text
+        description: "Optional names, collaborators, photography and other credits."
+      - name: date
+        label: Project date
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+        description: "Optional completion or project date. This does not schedule publication."
+      - name: cover
+        label: Cover / primary media
+        component: media-item
+        description: "The first, large project frame. Fill only the fields needed for the chosen media type."
+      - name: gallery
+        label: Supporting gallery
+        component: media-item
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {caption}"
+        description: "Add, remove and reorder supporting frames. Their order here is their order on the website."
+
+  - name: drawing-board
+    label: Drawing Board
+    type: collection
+    path: content/drawing-board
+    format: json
+    filename: "{primary}.json"
+    subfolders: false
+    create:
+      label: Add project
+    view:
+      primary: title
+      fields: [title, order, published, date]
+      sort: [order, title, date]
+      search: [title, description, credits]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+      - name: order
+        label: Display order
+        type: number
+        required: true
+        default: 10
+        description: "Whole numbers from 0. Lower numbers appear first; use 10, 20, 30 to leave room between projects. Sorting this editor's table does not change the website order."
+        options:
+          min: 0
+          max: 99999
+      - name: published
+        label: Published
+        type: boolean
+        default: false
+        description: "Enable to include the project in the website after the next successful build. Disabled projects and their media are still visible in a public GitHub repository."
+      - name: label
+        label: Project label
+        type: string
+        description: "Optional text alongside the project number. Remove Placeholder when real work is ready."
+      - name: description
+        label: Project description
+        type: text
+        required: true
+        description: "Plain text. Separate paragraphs with a blank line. HTML and Markdown are not interpreted."
+      - name: credits
+        label: Authors and credits
+        type: text
+        description: "Optional names, collaborators, photography and other credits."
+      - name: date
+        label: Project date
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+        description: "Optional completion or project date. This does not schedule publication."
+      - name: cover
+        label: Cover / primary media
+        component: media-item
+        description: "The first, large project frame. Fill only the fields needed for the chosen media type."
+      - name: gallery
+        label: Supporting gallery
+        component: media-item
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {caption}"
+        description: "Add, remove and reorder supporting frames. Their order here is their order on the website."
+
+  - name: lab
+    label: Lab
+    type: collection
+    path: content/lab
+    format: json
+    filename: "{primary}.json"
+    subfolders: false
+    create:
+      label: Add project
+    view:
+      primary: title
+      fields: [title, order, published, date]
+      sort: [order, title, date]
+      search: [title, description, credits]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+      - name: order
+        label: Display order
+        type: number
+        required: true
+        default: 10
+        description: "Whole numbers from 0. Lower numbers appear first; use 10, 20, 30 to leave room between projects. Sorting this editor's table does not change the website order."
+        options:
+          min: 0
+          max: 99999
+      - name: published
+        label: Published
+        type: boolean
+        default: false
+        description: "Enable to include the project in the website after the next successful build. Disabled projects and their media are still visible in a public GitHub repository."
+      - name: label
+        label: Project label
+        type: string
+        description: "Optional text alongside the project number. Remove Placeholder when real work is ready."
+      - name: description
+        label: Project description
+        type: text
+        required: true
+        description: "Plain text. Separate paragraphs with a blank line. HTML and Markdown are not interpreted."
+      - name: credits
+        label: Authors and credits
+        type: text
+        description: "Optional names, collaborators, photography and other credits."
+      - name: date
+        label: Project date
+        type: date
+        default: ""
+        options:
+          format: yyyy-MM-dd
+        description: "Optional completion or project date. This does not schedule publication."
+      - name: cover
+        label: Cover / primary media
+        component: media-item
+        description: "The first, large project frame. Fill only the fields needed for the chosen media type."
+      - name: gallery
+        label: Supporting gallery
+        component: media-item
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{index}. {caption}"
+        description: "Add, remove and reorder supporting frames. Their order here is their order on the website."
+
+components:
+  media-item:
+    type: object
+    fields:
+      - name: type
+        label: Media type
+        type: select
+        required: true
+        default: placeholder
+        options:
+          values: [placeholder, image, video, link]
+        description: "placeholder = drafting frame; image = uploaded photograph/drawing; video = uploaded MP4/WebM; link = external HTTPS video or project page."
+      - name: image
+        label: Image upload
+        type: image
+        options:
+          media: project-media
+          extensions: [jpg, jpeg, png, webp, avif, gif]
+          maxsize: 10MB
+        description: "For image type. Upload a raster image; export PDF plans or SVG drawings as PNG/WebP first."
+      - name: video
+        label: Video upload
+        type: file
+        options:
+          media: project-media
+          extensions: [mp4, webm]
+          maxsize: 20MB
+        description: "For video type. Use a short MP4/WebM clip, at most 20 MB. For larger films, choose link and paste an external video-page URL."
+      - name: url
+        label: External link
+        type: string
+        description: "For link type. Paste the complete https:// address. Visitors open the linked page; it is not embedded and requires internet access."
+      - name: poster
+        label: Poster / link preview image
+        type: image
+        options:
+          media: project-media
+          extensions: [jpg, jpeg, png, webp, avif, gif]
+          maxsize: 10MB
+        description: "Optional uploaded preview for a video or external link."
+      - name: alt
+        label: Image description (alt text)
+        type: string
+        description: "Required by the build when an image or poster is used. Briefly describe what it shows for someone who cannot see it."
+      - name: caption
+        label: Caption
+        type: string
+        required: true
+        description: "Visible beneath this media frame."
+      - name: placeholder
+        label: Placeholder text
+        type: string
+        default: Image placeholder
+        description: "Used only for placeholder type. Keep a clear placeholder label until real work is added."
+      - name: fit
+        label: Image fit
+        type: select
+        default: contain
+        options:
+          values: [contain, cover]
+        description: "contain shows the whole image (recommended for plans/sections); cover fills the frame and can crop its edges."
+
+settings:
+  content:
+    merge: true

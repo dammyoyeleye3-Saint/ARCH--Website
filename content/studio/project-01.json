@@ -1,0 +1,44 @@
+{
+  "title": "Project 01",
+  "order": 10,
+  "published": true,
+  "label": "Placeholder",
+  "description": "PROJECT DESCRIPTION — Add the project’s idea, context and the work behind it here.",
+  "credits": "",
+  "date": "",
+  "cover": {
+    "type": "placeholder",
+    "image": "",
+    "video": "",
+    "url": "",
+    "poster": "",
+    "alt": "",
+    "caption": "Primary project image",
+    "placeholder": "Image placeholder",
+    "fit": "contain"
+  },
+  "gallery": [
+    {
+      "type": "placeholder",
+      "image": "",
+      "video": "",
+      "url": "",
+      "poster": "",
+      "alt": "",
+      "caption": "Supporting image",
+      "placeholder": "Image placeholder",
+      "fit": "contain"
+    },
+    {
+      "type": "placeholder",
+      "image": "",
+      "video": "",
+      "url": "",
+      "poster": "",
+      "alt": "",
+      "caption": "Plan / section",
+      "placeholder": "Image placeholder",
+      "fit": "contain"
+    }
+  ]
+}

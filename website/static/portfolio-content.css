@@ -1,0 +1,38 @@
+/* Content additions only. The original drawing and layout files are unchanged. */
+.media-frame {
+  position:relative;
+  width:100%;
+  aspect-ratio:4/3;
+  overflow:hidden;
+  background:var(--paper);
+}
+.plate-1 .media-frame { aspect-ratio:16/9; }
+.media-frame > img, .media-frame > video {
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:contain;
+}
+.media-frame.fit-cover > img, .media-frame.fit-cover > video { object-fit:cover; }
+.media-frame.media-link { display:block; color:inherit; border:1px solid var(--rule); }
+.media-link .media-link-label {
+  position:absolute;
+  inset:auto 0 0;
+  padding:1em 1.3em;
+  background:var(--paper);
+  color:var(--ink, #191919);
+  font-size:clamp(12px,1vw,18px);
+}
+.media-link:not(:has(img)) .media-link-label { inset:0; display:grid; place-content:center; }
+.media-link:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+.project-description .project-credits, .project-description .project-date {
+  display:block;
+  margin-top:.75em;
+  color:var(--subtle);
+}
+.project-description time { font:inherit; }
+.empty-collection {
+  margin:3rem 0;
+  color:var(--subtle);
+  font-size:clamp(17px,1.43vw,28px);
+}
